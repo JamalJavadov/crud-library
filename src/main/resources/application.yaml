@@ -1,6 +1,11 @@
 server:
   port: 8081
 spring:
+  ldap:
+    urls: "ldaps://ldap.example.org:636"   # yoxsa ldap://host:389
+    base: "dc=example,dc=org"
+    username: "cn=admin,dc=example,dc=org" # anonim bind yoxdursa
+    password: "adminPass"
   servlet:
     multipart:
       max-file-size: 100MB
@@ -41,3 +46,9 @@ spring:
   app:
     jwt:
       secret: $(Z+dBPwIYuQofRky/UvjciFnywmv97fzKCzS5Y3rHJjiLGWuvdtXa6EX7FVF8wbrc)
+app:
+  ldap:
+    userSearchBase: "ou=users"
+    userSearchFilter: "(uid={0})"
+    groupSearchBase: "ou=groups"
+    groupSearchFilter: "(member={0})"

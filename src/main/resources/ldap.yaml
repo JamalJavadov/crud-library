@@ -1,0 +1,50 @@
+server:
+  port: 8081
+
+spring:
+  ldap:
+    # 🟢 Şirkətdən istə: LDAP/AD serverin ünvanı və portu
+    # Məsələn: ldap://ldap.company.local:389  (LDAPS üçün ldaps://ldap.company.local:636)
+    urls: ldap://__ŞİRKƏT_DƏYƏRİ__
+
+    # 🟢 Şirkətdən istə: əsas (root) konteynerin DN-i
+    # Məsələn: dc=company,dc=local
+    base: __ŞİRKƏT_DƏYƏRİ__
+
+    # 🟢 Şirkətdən istə: “bind” və ya “service account” istifadəçisinin DN-i
+    # Məsələn: cn=svc_ldap,ou=Service Accounts,dc=company,dc=local
+    username: __ŞİRKƏT_DƏYƏRİ__
+
+    # 🟢 Şirkətdən istə: həmin service accountun şifrəsi (təhlükəsiz kanalla)
+    password: __ŞİRKƏT_DƏYƏRİ__
+
+    # 🔵 İstəyə görə: LDAP bağlantı və oxuma time-out dəyərləri
+    base-environment:
+      com.sun.jndi.ldap.read.timeout: "5000"
+      com.sun.jndi.ldap.connect.timeout: "5000"
+
+app:
+  ldap:
+    # 🟢 Şirkətdən istə: istifadəçilərin saxlandığı konteyner (User Search Base)
+    # Məsələn: ou=Users,dc=company,dc=local
+    user-search-base: __ŞİRKƏT_DƏYƏRİ__
+
+    # 🟢 Şirkətdən istə: istifadəçi axtarışı üçün filter
+    # AD üçün: (sAMAccountName={0}), OpenLDAP üçün: (uid={0})
+    user-search-filter: __ŞİRKƏT_DƏYƏRİ__
+
+    # 🟢 Şirkətdən istə: qrupların saxlandığı konteyner (Group Search Base)
+    # Məsələn: ou=Groups,dc=company,dc=local
+    group-search-base: __ŞİRKƏT_DƏYƏRİ__
+
+    # 🟢 Şirkətdən istə: qrup üzvlüyü üçün filter
+    # AD üçün: (member={0}), OpenLDAP üçün: (uniqueMember={0})
+    group-search-filter: __ŞİRKƏT_DƏYƏRİ__
+
+    # 🔵 Əgər istifadəçi DN pattern ilə tapılacaqsa (search əvəzinə)
+    # Məsələn: uid={0},ou=Users,dc=company,dc=local
+    # Bunu istəyirsənsə şirkətdən soruş: “bizdə user DN pattern varmı?”
+    user-dn-pattern: __ŞİRKƏT_DƏYƏRİ__
+
+    # 🔵 Əgər LDAPS istifadə olunacaqsa, şirkətdən CA sertifikatı (.crt/.cer) istə
+    # və JVM truststore-a import et (security üçün vacib)
