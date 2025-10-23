@@ -9,6 +9,8 @@ import java.util.Optional;
 @Repository
 public interface UserRepository extends JpaRepository<User,Long> {
     Optional<User> findByEmail(String email);
-
     void deleteByEmail(String email);
+
+    Optional<User> findByUniqName(String uniqName);
+
 }

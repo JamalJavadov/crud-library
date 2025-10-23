@@ -1,0 +1,4 @@
+dn: cn=ROLE_USER,ou=groups,dc=example,dc=com
+objectClass: groupOfNames
+cn: ROLE_USER
+member: uid=john,ou=users,dc=example,dc=com

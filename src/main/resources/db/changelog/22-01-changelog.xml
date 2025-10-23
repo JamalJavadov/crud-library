@@ -5,7 +5,7 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd"
         objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
-    <changeSet id="1758041300276-1" author="camal">
+    <changeSet id="1761154955327-1" author="camal">
         <createTable tableName="user_refresh_token">
             <column autoIncrement="true" name="id" type="BIGINT">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="pk_userrefreshtoken"/>
@@ -19,7 +19,7 @@
             <column name="user_id" type="BIGINT"/>
         </createTable>
     </changeSet>
-    <changeSet id="1758041300276-2" author="camal">
+    <changeSet id="1761154955327-2" author="camal">
         <createTable tableName="users">
             <column autoIncrement="true" name="id" type="BIGINT">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="pk_users"/>
@@ -30,20 +30,24 @@
             <column name="password" type="VARCHAR(255)"/>
             <column name="role" type="VARCHAR(255)"/>
             <column name="image_path" type="VARCHAR(255)"/>
+            <column name="deleted" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="DATETIME"/>
         </createTable>
     </changeSet>
-    <changeSet id="1758041300276-3" author="camal">
+    <changeSet id="1761154955327-3" author="camal">
         <addUniqueConstraint columnNames="token" constraintName="uc_userrefreshtoken_token"
                              tableName="user_refresh_token"/>
     </changeSet>
-    <changeSet id="1758041300276-4" author="camal">
+    <changeSet id="1761154955327-4" author="camal">
         <addUniqueConstraint columnNames="user_id" constraintName="uc_userrefreshtoken_user"
                              tableName="user_refresh_token"/>
     </changeSet>
-    <changeSet id="1758041300276-5" author="camal">
+    <changeSet id="1761154955327-5" author="camal">
         <addUniqueConstraint columnNames="email" constraintName="uc_users_email" tableName="users"/>
     </changeSet>
-    <changeSet id="1758041300276-6" author="camal">
+    <changeSet id="1761154955327-6" author="camal">
         <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="user_refresh_token"
                                  constraintName="FK_USERREFRESHTOKEN_ON_USER" referencedColumnNames="id"
                                  referencedTableName="users"/>

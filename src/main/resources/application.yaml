@@ -1,6 +1,15 @@
 server:
-  port: 8081
+  port: 8084
 spring:
+  ldap:
+    urls: ldap://localhost:1389
+    base: dc=example,dc=com
+    username: cn=admin,dc=example,dc=com
+    password: admin
+    user-search-base: ou=users
+    user-search-filter: (uid={0})
+    group-search-base: ou=groups
+    group-search-filter: (member={0})
   servlet:
     multipart:
       max-file-size: 100MB
@@ -41,3 +50,4 @@ spring:
   app:
     jwt:
       secret: $(Z+dBPwIYuQofRky/UvjciFnywmv97fzKCzS5Y3rHJjiLGWuvdtXa6EX7FVF8wbrc)
+

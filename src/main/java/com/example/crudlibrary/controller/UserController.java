@@ -17,6 +17,12 @@ public class UserController {
     private final UserService userService;
 
     @PreAuthorize("hasRole('USER')")
+    @GetMapping("/test")
+    public String getTest(){
+        return "test";
+    }
+
+    @PreAuthorize("hasRole('USER')")
     @PutMapping("/update")
     public ResponseEntity<UserResponseDto> update(@RequestBody UserUpdateDto userUpdateDto, Authentication authentication){
         return ResponseEntity.ok(userService.update(userUpdateDto,authentication.getName()));

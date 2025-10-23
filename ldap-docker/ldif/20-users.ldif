@@ -1,0 +1,11 @@
+dn: uid=john,ou=users,dc=example,dc=com
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: John
+sn: Doe
+uid: john
+mail: john@example.com
+userPassword: johnpass
+uidNumber: 10001
+gidNumber: 10001
+homeDirectory: /home/john

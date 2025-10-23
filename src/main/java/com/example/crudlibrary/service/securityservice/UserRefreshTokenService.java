@@ -1,6 +1,4 @@
 package com.example.crudlibrary.service.securityservice;
-import com.example.crudlibrary.exception.RefreshTokenExpired;
-import com.example.crudlibrary.exception.RefreshTokenNotFound;
 import com.example.crudlibrary.model.dto.refreshtoken.TokenRefreshRequestDto;
 import com.example.crudlibrary.model.dto.refreshtoken.TokenRefreshResponseDto;
 import com.example.crudlibrary.model.entity.User;
@@ -48,12 +46,12 @@ public class UserRefreshTokenService {
                 .map(token->{
             if (isExpired(token)){
                 refreshTokenRepository.delete(token);
-                throw new RefreshTokenExpired("Refresh Token Expired");
+                throw new RuntimeException("Refresh Token Expired");
             }
             User user = token.getUser();
             String newAccessToken = jwtService.generatedToken(user);
             return ResponseEntity.ok(new TokenRefreshResponseDto(newAccessToken,token.getToken()));
-        }).orElseThrow(()-> new RefreshTokenNotFound("Refresh Token Not Found")).getBody();
+        }).orElseThrow(()-> new RuntimeException("Refresh Token Not Found")).getBody();
     }
     @Transactional
     public String logout(TokenRefreshRequestDto trq){
@@ -61,6 +59,6 @@ public class UserRefreshTokenService {
                 .map(refreshToken -> {
                     deleteByUser(refreshToken.getUser());
                     return ResponseEntity.ok("User logged out successfully");
-                }).orElseThrow(()-> new RefreshTokenNotFound("Refresh Token Not Found")).getBody();
+                }).orElseThrow(()-> new RuntimeException("Refresh Token Not Found")).getBody();
     }
 }

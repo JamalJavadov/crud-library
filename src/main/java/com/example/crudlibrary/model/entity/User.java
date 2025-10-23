@@ -26,6 +26,9 @@ public class User  implements UserDetails {
     @Column(name = "full_name")
     private String fullName;
 
+    @Column(name = "uniq_name",unique = true)
+    private String uniqName;
+
     @Column(unique = true)
     private String email;
 
